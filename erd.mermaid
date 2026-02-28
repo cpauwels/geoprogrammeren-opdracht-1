@@ -1,0 +1,36 @@
+erDiagram
+    ADDRESSES {
+        int id PK
+        string street_name
+        string house_number
+        string postal_code
+        geometry point_geom
+        string crs
+    }
+    ZONES {
+        string code PK
+        geometry polygon_geom
+        string crs
+    }
+    PACKAGES {
+        string barcode PK
+        int send_date
+        int arrival_date
+        int address_id FK
+    }
+    ROUNDS {
+        string code PK
+        int date
+        geometry line_geom
+        string crs
+        string zone_id FK
+    }
+    PACKAGES_ROUNDS {
+        string package_barcode FK
+        string round_code FK
+    }
+
+    ADDRESSES ||--o{ PACKAGES : "receives"
+    ZONES ||--o{ ROUNDS : "has"
+    PACKAGES ||--o{ PACKAGES_ROUNDS : "is scheduled in"
+    ROUNDS ||--o{ PACKAGES_ROUNDS : "contains"
